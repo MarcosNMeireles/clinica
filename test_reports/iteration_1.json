@@ -1,0 +1,47 @@
+{
+  "summary": "Backend + Frontend testing for Clinica Estetica SaaS. Backend: 21/21 pytest tests passed (auth, clientes/procedimentos/profissionais/agendamentos CRUD, ficha anamnese, dashboard, configuracao). Frontend: login + all 9 navigation pages load successfully. Cliente modal opens and form fields are present. Several minor code-quality / UX issues found (CORS misconfig with credentials, browser-default date picker, missing DialogContent accessibility description, controlled-input warning on Configuracao page, status param style on agendamento update).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "CORS middleware (server.py:342-348)", "issue": "allow_origins='*' combined with allow_credentials=True is invalid per CORS spec — browsers will reject cross-origin credentialed requests. Currently works only because frontend is served through the same ingress origin. Set CORS_ORIGINS=<explicit origin(s)> in backend/.env."},
+      {"endpoint": "PUT /api/agendamentos/{id}", "issue": "Receives 'status' as a query parameter rather than JSON body. Inconsistent with rest of CRUD API; should be a Pydantic body model."},
+      {"endpoint": "GET /api/clientes", "issue": "Projection {'password_hash': 0} is irrelevant for clientes collection (leftover/copy-paste). Cosmetic."},
+      {"endpoint": "GET /api/dashboard/stats", "issue": "'agendamentos_hoje' uses string prefix compare on data_hora (>= today date string). Works only if data_hora is stored as ISO string starting with YYYY-MM-DD; will be incorrect for end-of-day filtering. 'receita_mes' is hardcoded to 0."},
+      {"endpoint": "Cookies", "issue": "secure=False on access/refresh cookies — fine for preview but should be True in production."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Cliente form modal", "issue": "Date input uses native browser date picker (mm/dd/yyyy). Per guidelines should use shadcn Calendar/DatePicker component.", "selector": "input[type='date']", "priority": "MEDIUM"},
+      {"component": "Configuracao page", "issue": "React warning: 'A component is changing a controlled input to be uncontrolled' — initial state has undefined values for some fields; initialize as empty strings.", "selector": "N/A", "priority": "LOW"},
+      {"component": "DialogContent (Radix)", "issue": "Console warning: 'Missing Description or aria-describedby for DialogContent' on Cliente cadastro modal. Add DialogDescription for accessibility.", "selector": "[role='dialog']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Cliente cadastro modal", "issues": ["Native date picker breaks visual consistency with Rose/Gold theme"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix CORS config: replace allow_origins='*' with explicit origin(s) since allow_credentials=True (or drop credentials).",
+    "Change PUT /api/agendamentos/{id} to accept status in JSON body via Pydantic model for API consistency.",
+    "Compute receita_mes properly (sum procedimento.valor for agendamentos in current month) instead of hardcoded 0.",
+    "Replace native HTML date input on Cliente modal with shadcn Calendar/DatePicker.",
+    "Initialize all controlled inputs on Configuracao page with empty strings to silence controlled/uncontrolled React warning.",
+    "Add DialogDescription (or aria-describedby) to Cliente/edit dialogs."
+  ],
+  "critical_code_review_comments": [
+    "server.py has 373 lines — still OK but auth/CRUD/business code is mixed in one file; consider splitting into routers (auth.py, clientes.py, agendamentos.py) as the codebase grows.",
+    "ObjectId is serialized inconsistently: most endpoints return '_id' as string, but the Cliente list and others mix '_id' and the frontend likely expects 'id'. Standardize on `id` field across responses.",
+    "No input validation for cliente_id / profissional_id / procedimento_id in /agendamentos POST — bad ObjectIds cause 500 instead of 400.",
+    "No pagination on listing endpoints (.to_list(1000)). Will break at scale.",
+    "Admin password is stored in backend/.env and updated on every startup if changed — acceptable for seed but doc as such."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py", "/app/test_reports/iteration_1.json"],
+  "success_rate": {"backend": "100% (21/21)", "frontend": "~95% (login + 9 pages load, modal opens; minor warnings only)"},
+  "test_credentials": "admin@clinica.com / admin123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Test data created with TEST_ prefix in tests; cliente/agendamento test items deleted in cleanup tests. Procedimento, Profissional, Ficha and Configuracao test entries remain in DB (no delete endpoints implemented for these resources).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend test file is at /app/backend/tests/backend_test.py and covers auth + all CRUD + dashboard. WhatsApp page route is /whatsapp_config (not /whatsapp). Procedimento, Profissional, Ficha-anamnese and Configuracao have no DELETE endpoints — tests leave a few residual TEST_* records in MongoDB. CORS uses '*' with credentials — works only because frontend and backend share origin via ingress reverse proxy."
+}

@@ -1,34 +1,51 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.App {
+  min-height: 100vh;
+  background-color: #FCFBFB;
 }
 
 .App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: #3A2E2F;
 }
 
 .App-link {
-    color: #61dafb;
+  color: #B76E79;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.sidebar-active {
+  background: linear-gradient(135deg, #F9F6F7 0%, #FFF5F7 100%);
+  border-left: 3px solid #B76E79;
+}
+
+.card-hover {
+  transition: all 0.3s ease-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.status-confirmado {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.status-pendente {
+  background-color: #F59E0B;
+  color: white;
+}
+
+.status-cancelado {
+  background-color: #EF4444;
+  color: white;
+}
+
+.status-concluido {
+  background-color: #3B82F6;
+  color: white;
 }

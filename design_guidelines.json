@@ -1,0 +1,128 @@
+{
+  "theme": "Light",
+  "archetype": "Organic & Earthy (Modified: Luxury Rose & Gold)",
+  "design_philosophy": "A calm, premium, and clinical dashboard that balances luxury aesthetics with high-utility data management. Generous whitespace, soft rose/gold accents, and highly legible typography. Avoid harsh lines; use subtle shadows and soft radii.",
+  "colors": {
+    "background": "#FCFBFB",
+    "surface": "#FFFFFF",
+    "primary": {
+      "DEFAULT": "#B76E79",
+      "light": "#D8A7B1",
+      "dark": "#9A545E",
+      "foreground": "#FFFFFF"
+    },
+    "secondary": {
+      "DEFAULT": "#D4AF37",
+      "light": "#E8D081",
+      "dark": "#AA8820",
+      "foreground": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#3A2E2F",
+      "secondary": "#8A7A7B",
+      "disabled": "#C2B8B9"
+    },
+    "border": "#EAE0E2",
+    "status": {
+      "success": "#4CAF50",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    }
+  },
+  "typography": {
+    "headings": {
+      "fontFamily": "Outfit, sans-serif",
+      "weights": ["400", "500", "600"],
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "fontFamily": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"]
+    },
+    "scale": {
+      "h1": "text-3xl sm:text-4xl lg:text-5xl",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base",
+      "small": "text-sm",
+      "tiny": "text-xs"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing Philosophy (Tailwind Scale)",
+    "container_padding": "p-6 md:p-8 lg:p-12",
+    "card_padding": "p-6 sm:p-8",
+    "gap_standard": "gap-6",
+    "radius": {
+      "card": "rounded-2xl",
+      "button": "rounded-xl",
+      "input": "rounded-lg"
+    },
+    "shadows": {
+      "ambient": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "hover": "shadow-[0_12px_40px_rgb(0,0,0,0.08)]"
+    }
+  },
+  "motion_and_interactions": {
+    "hover": "transition-all duration-300 ease-out",
+    "card_hover": "hover:-translate-y-1 hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)]",
+    "button_active": "active:scale-95",
+    "focus": "focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+  },
+  "components": {
+    "sidebar": "Collapsible on mobile. Uses primary light tint (#F9F6F7) as background. Active item highlighted with Rose Gold pill background.",
+    "topbar": "Sticky at top, crystal glassmorphism (backdrop-blur-xl bg-white/70) if scrolling, or solid white with soft bottom border.",
+    "cards": "White background, subtle ambient shadow, no strong borders. Rounded-2xl.",
+    "buttons": "Primary buttons: Rose Gold background, White text. Secondary buttons: Outline with Soft Gold or Rose Gold.",
+    "inputs": "Shadcn based. Light border (#EAE0E2), focus ring in primary color. Rounded-lg.",
+    "calendar": "Custom grid or Shadcn-based. Colorful pills for appointments. High contrast text.",
+    "tables": "Clean, border-b only for rows. Ample cell padding (py-4 px-4)."
+  },
+  "iconography": {
+    "library": "lucide-react",
+    "style": "stroke-width 1.5 for a delicate, premium look."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "clinic_interior",
+        "description": "Backgrounds or placeholders for auth/login screens",
+        "url": "https://images.pexels.com/photos/16571739/pexels-photo-16571739.jpeg"
+      },
+      {
+        "category": "products",
+        "description": "Placeholder for skincare/cosmetics in the /produto page",
+        "url": "https://images.unsplash.com/photo-1631730486572-226d1f595b68"
+      },
+      {
+        "category": "doctor_portrait",
+        "description": "Placeholder for staff/professional profiles",
+        "url": "https://images.pexels.com/photos/7578810/pexels-photo-7578810.jpeg"
+      }
+    ]
+  },
+  "pages": {
+    "/agendamento": "Full-width calendar view. Left sidebar for mini-calendar and quick filters. Main area: Day/Week/Month views. Use drag-and-drop. Appointment cards use status colors.",
+    "/cliente": "Searchable data table with pagination. Clicking a row opens a slide-out panel (Sheet) or detailed page with history.",
+    "/ficha": "Multi-step anamnesis form. Clean progress indicator at the top. Grouped sections (Medical History, Allergies). Digital signature area at the end.",
+    "/usuario": "Grid of professional profile cards or structured table.",
+    "/produto": "Bento grid or list view of services/products with stock indicators.",
+    "/agendas": "Side-by-side columns (Kanban style) showing daily schedules for multiple professionals.",
+    "/analise": "Bento grid dashboard. Top row: 3-4 KPI metric cards (Revenue, Appointments). Middle row: Recharts Line/Bar charts. Bottom: Recent activity list.",
+    "/configuracao": "Left-tabs layout (Vertical navigation) for different settings categories.",
+    "/whatsapp_config": "Settings panel with toggle switches for automated messages, and input fields for Webhook URLs."
+  },
+  "testing": {
+    "instructions": "All interactive elements (buttons, inputs, links, tabs) MUST include a 'data-testid' attribute (e.g., data-testid='login-submit-button')."
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Configure Tailwind with the exact color hex codes provided in this JSON.",
+    "Set up 'Outfit' for headings and 'Manrope' for body font globally.",
+    "Use Shadcn UI components as the base but heavily customize their radii (rounded-2xl for cards) and borders to match the soft, premium aesthetic.",
+    "Ensure the sidebar is responsive (collapsible drawer on mobile).",
+    "Use Recharts for the /analise dashboard."
+  ]
+}
